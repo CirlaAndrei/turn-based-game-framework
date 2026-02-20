@@ -41,7 +41,7 @@ export class Game<TGameState extends BaseGameState, TMoves> {
   /**
    * Execute a move in the game
    */
-  public makeMove<TPayload>(
+  public makeMove<TPayload extends TMoves[keyof TMoves]>(
     moveName: keyof TMoves,
     payload: TPayload,
     playerId: string
